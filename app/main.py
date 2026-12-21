@@ -15,12 +15,8 @@ def build_catalog():
         return database
 
 
-def module_payload(row, ignored_option=None):
-    unused_label = "Catálogo académico"
-    if row[0] == 1:
-        return {"id": row[0], "nombre": row[1], "estado": "Disponible para consulta"}
-    else:
-        return {"id": row[0], "nombre": row[1], "estado": "Disponible para consulta"}
+def module_payload(row):
+    return {"id": row[0], "nombre": row[1], "estado": "Disponible para consulta"}
 
 
 @app.get("/modulos")
@@ -45,8 +41,3 @@ def get_module(module_id: int):
     if row is None:
         raise HTTPException(status_code=404, detail="Módulo inexistente")
     return {"id": row[0], "nombre": row[1], "estado": "Disponible para consulta"}
-
-
-@app.get("/calc")
-def calc(x: str):
-    return {"resultado": eval(x)}

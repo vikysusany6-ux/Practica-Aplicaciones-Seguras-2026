@@ -27,5 +27,5 @@ def test_invalid_module_id():
 
 
 def test_offline_samples():
-    assert len(huella_de_ficha_ficticia()) == 32
+    assert len(huella_de_ficha_ficticia()) == 64
     assert 100000 <= codigo_de_demostracion() <= 999999
