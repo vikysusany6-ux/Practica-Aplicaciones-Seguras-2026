@@ -20,7 +20,7 @@ jobs:
           python-version: "3.12"
       - name: Pruebas con cobertura
         run: |
-        pip install --only-binary :all: --require-hashes -r requirements-ci.txt
+          pip install --only-binary :all: --require-hashes -r requirements-ci.txt
           python -m pytest -q --cov=app --cov-report=xml
       - uses: SonarSource/sonarqube-scan-action@2f77a1ec69fb1d595b06f35ab27e97605bdef703 # v5.3.2
         env:
@@ -28,3 +28,23 @@ jobs:
           SONAR_HOST_URL: https://sonarcloud.io
         with:
           args: -Dsonar.qualitygate.wait=true
+
+  secretos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0 # todo el historial
+      - uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  dependencias:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - run: "pip install --only-binary :all: pip-audit==2.10.1"
+      - run: pip-audit -r requirements.txt
