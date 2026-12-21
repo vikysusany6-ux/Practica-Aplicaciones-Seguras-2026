@@ -48,3 +48,21 @@ jobs:
           python-version: "3.12"
       - run: "pip install --only-binary :all: pip-audit==2.10.1"
       - run: pip-audit -r requirements.txt
+
+  imagen:
+    needs: [sast, secretos, dependencias]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - run: docker build -t app:${{ github.sha }} .
+      - name: Escanear con Trivy
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+            aquasec/trivy:0.77.0 image --exit-code 1 \
+            --severity CRITICAL,HIGH --ignore-unfixed app:${{ github.sha }}
+      - run: docker save app:${{ github.sha }} -o imagen.tar
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: imagen
+          path: imagen.tar
+          retention-days: 1
