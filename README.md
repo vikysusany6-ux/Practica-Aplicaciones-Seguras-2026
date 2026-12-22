@@ -10,6 +10,6 @@ python -m pytest -q
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Consulta la API en `http://127.0.0.1:8000/docs`.
+Consulta la portada en `http://127.0.0.1:8000/` y la API en `http://127.0.0.1:8000/modulos`.
 
 Escanea la carpeta `app` con la instancia de SonarQube del curso. Registra la regla, la ubicación y una corrección propuesta para cada hallazgo que revises.
